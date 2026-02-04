@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Ważne pytanie 💖</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 100px;
+        background: #ffeef2;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 20px;
+        margin: 20px;
+        cursor: pointer;
+        border-radius: 10px;
+        border: none;
+        transition: all 0.2s ease;
+    }
+
+    #yesBtn {
+        background-color: #ff4d6d;
+        color: white;
+    }
+
+    #noBtn {
+        background-color: #6c757d;
+        color: white;
+        position: absolute;
+    }
+</style>
+</head>
+<body>
+
+<h1>Czy zostaniesz moja walentynką 💘</h1>
+
+<button id="yesBtn">TAK💖</button>
+<button id="noBtn">NIE</button>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+let yesSize = 1;
+
+noBtn.addEventListener("click", () => {
+    yesSize += 0.3;
+    yesBtn.style.transform = `scale(${yesSize})`;
+
+    // opcjonalnie: przesuwanie przycisku "NIE" w losowe miejsce
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = "<h1>Wiedziałem! ❤️</h1><p>Kocham Cię 😘</p>";
+});
+</script>
+
+</body>
+</html>
